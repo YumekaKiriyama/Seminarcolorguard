@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
+  <defs>
+    <!-- 夜空グラデーション -->
+    <linearGradient id="sm-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#0a0e27"/>
+      <stop offset="50%"  stop-color="#0d1b4b"/>
+      <stop offset="100%" stop-color="#1a0533"/>
+    </linearGradient>
+    <!-- 雪の光グラデーション -->
+    <radialGradient id="snow-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#ffffff"/>
+      <stop offset="60%"  stop-color="#b3d9ff"/>
+      <stop offset="100%" stop-color="#4aa3f5" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 青白グラデーション（帯） -->
+    <linearGradient id="sm-band" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#1565c0"/>
+      <stop offset="50%"  stop-color="#42a5f5"/>
+      <stop offset="100%" stop-color="#1565c0"/>
+    </linearGradient>
+    <filter id="glow-s" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-s2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="400" height="280" fill="url(#sm-bg)"/>
+
+  <!-- 斜め帯 -->
+  <polygon points="0,220 400,110 400,140 0,250" fill="url(#sm-band)" opacity="0.4"/>
+  <polygon points="0,235 400,125 400,132 0,242" fill="#ffffff" opacity="0.15"/>
+
+  <!-- ── 雪の結晶（大・中央） ── -->
+  <g transform="translate(200,118)" filter="url(#glow-s)">
+    <!-- 6本の主軸 -->
+    <g stroke="#b3d9ff" stroke-width="2.5" stroke-linecap="round">
+      <line x1="0" y1="-58" x2="0"   y2="58"/>
+      <line x1="-50" y1="-29" x2="50" y2="29"/>
+      <line x1="50"  y1="-29" x2="-50" y2="29"/>
+    </g>
+    <!-- 枝（各軸に対称） -->
+    <g stroke="#7ec8f7" stroke-width="1.5" stroke-linecap="round">
+      <!-- 上下軸の枝 -->
+      <line x1="0" y1="-40" x2="-14" y2="-28"/>
+      <line x1="0" y1="-40" x2="14"  y2="-28"/>
+      <line x1="0" y1="-20" x2="-10" y2="-12"/>
+      <line x1="0" y1="-20" x2="10"  y2="-12"/>
+      <line x1="0" y1="40"  x2="-14" y2="28"/>
+      <line x1="0" y1="40"  x2="14"  y2="28"/>
+      <line x1="0" y1="20"  x2="-10" y2="12"/>
+      <line x1="0" y1="20"  x2="10"  y2="12"/>
+      <!-- 左上-右下軸の枝 -->
+      <line x1="-34" y1="-20" x2="-28" y2="-33"/>
+      <line x1="-34" y1="-20" x2="-46" y2="-20"/>
+      <line x1="-17" y1="-10" x2="-13" y2="-20"/>
+      <line x1="-17" y1="-10" x2="-27" y2="-10"/>
+      <line x1="34"  y1="20"  x2="28"  y2="33"/>
+      <line x1="34"  y1="20"  x2="46"  y2="20"/>
+      <line x1="17"  y1="10"  x2="13"  y2="20"/>
+      <line x1="17"  y1="10"  x2="27"  y2="10"/>
+      <!-- 右上-左下軸の枝 -->
+      <line x1="34"  y1="-20" x2="28"  y2="-33"/>
+      <line x1="34"  y1="-20" x2="46"  y2="-20"/>
+      <line x1="17"  y1="-10" x2="13"  y2="-20"/>
+      <line x1="17"  y1="-10" x2="27"  y2="-10"/>
+      <line x1="-34" y1="20"  x2="-28" y2="33"/>
+      <line x1="-34" y1="20"  x2="-46" y2="20"/>
+      <line x1="-17" y1="10"  x2="-13" y2="20"/>
+      <line x1="-17" y1="10"  x2="-27" y2="10"/>
+    </g>
+    <!-- 中央の六角形 -->
+    <polygon points="0,-10 8.7,-5 8.7,5 0,10 -8.7,5 -8.7,-5"
+             fill="#b3d9ff" opacity="0.9"/>
+    <!-- 先端の円 -->
+    <g fill="#ffffff" opacity="0.9">
+      <circle cy="-58" r="3"/>
+      <circle cy="58"  r="3"/>
+      <circle cx="-50" cy="-29" r="3"/>
+      <circle cx="50"  cy="-29" r="3"/>
+      <circle cx="-50" cy="29"  r="3"/>
+      <circle cx="50"  cy="29"  r="3"/>
+    </g>
+  </g>
+
+  <!-- 小さな結晶（左上） -->
+  <g transform="translate(55,55) scale(0.45)" stroke="#7ec8f7" stroke-width="2" stroke-linecap="round" opacity="0.7">
+    <line x1="0" y1="-40" x2="0" y2="40"/>
+    <line x1="-35" y1="-20" x2="35" y2="20"/>
+    <line x1="35"  y1="-20" x2="-35" y2="20"/>
+    <circle cy="-40" r="4" fill="#b3d9ff" stroke="none"/>
+    <circle cy="40"  r="4" fill="#b3d9ff" stroke="none"/>
+    <circle cx="-35" cy="-20" r="4" fill="#b3d9ff" stroke="none"/>
+    <circle cx="35"  cy="-20" r="4" fill="#b3d9ff" stroke="none"/>
+    <circle cx="-35" cy="20"  r="4" fill="#b3d9ff" stroke="none"/>
+    <circle cx="35"  cy="20"  r="4" fill="#b3d9ff" stroke="none"/>
+  </g>
+
+  <!-- 小さな結晶（右下） -->
+  <g transform="translate(345,220) scale(0.38)" stroke="#7ec8f7" stroke-width="2" stroke-linecap="round" opacity="0.6">
+    <line x1="0" y1="-40" x2="0" y2="40"/>
+    <line x1="-35" y1="-20" x2="35" y2="20"/>
+    <line x1="35"  y1="-20" x2="-35" y2="20"/>
+  </g>
+
+  <!-- 星屑 -->
+  <g fill="#ffffff">
+    <circle cx="30"  cy="30"  r="1.2" opacity="0.8"/>
+    <circle cx="90"  cy="15"  r="1"   opacity="0.6"/>
+    <circle cx="150" cy="40"  r="1.5" opacity="0.9"/>
+    <circle cx="310" cy="25"  r="1.2" opacity="0.7"/>
+    <circle cx="370" cy="50"  r="1"   opacity="0.6"/>
+    <circle cx="380" cy="200" r="1.3" opacity="0.8"/>
+    <circle cx="20"  cy="180" r="1.1" opacity="0.7"/>
+    <circle cx="120" cy="250" r="1.2" opacity="0.6"/>
+    <circle cx="280" cy="260" r="1"   opacity="0.7"/>
+  </g>
+
+  <!-- Snow Man テキスト -->
+  <text x="200" y="224" text-anchor="middle" font-size="30" font-weight="900"
+        font-family="'Arial Black','Hiragino Kaku Gothic ProN',sans-serif"
+        fill="#ffffff" filter="url(#glow-s2)" letter-spacing="4">Snow Man</text>
+  <text x="200" y="250" text-anchor="middle" font-size="10" font-weight="600"
+        font-family="sans-serif" fill="#7ec8f7" letter-spacing="6" opacity="0.85">S N O W   M A N</text>
+</svg>

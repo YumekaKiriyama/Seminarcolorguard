@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Guard – フラッグ・カーブ</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <style>
+    #view-toggle { border:1px solid #818cf873;border-radius:999px;padding:5px 9px;
+      color:#e8eaff;background:#6366f133;font:inherit;cursor:pointer;white-space:nowrap }
+    #view-toggle:hover,#view-toggle[aria-pressed=true] { background:#6366f161 }
+    #world-hint {position:fixed;top:12%;left:50%;transform:translateX(-50%);
+      z-index:5;color:#d7e2f2;font-size:13px;pointer-events:none}
+  </style>
+</head>
+<body>
+
+  <!-- 全画面カメラ -->
+  <video id="webcam" autoplay playsinline muted></video>
+  <output hidden id="grip-debug" style="position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#101524db;color:white;padding:8px;z-index:30;pointer-events:none;font:13px sans-serif"></output>
+  <canvas id="pose-overlay"      aria-hidden="true"></canvas>
+  <div   id="canvas-container"></div>
+  <canvas id="hand-overlay"      aria-hidden="true"></canvas>
+  <p hidden id="world-hint">カメラに両肩と両手を映してください</p>
+  <div id="camera-controls" aria-label="3Dカメラ操作">
+    <span>ドラッグ／スワイプで視点を回転 · ホイールでズーム</span>
+    <button id="view-toggle" type="button" aria-pressed="false">3Dビュー</button>
+    <button id="camera-reset" type="button" onclick="resetSceneCamera()">視点リセット</button>
+  </div>
+
+  <!-- ═══════════════════════════════
+       左パネル
+  ═══════════════════════════════ -->
+  <div id="left-panel">
+
+    <!-- タイトル -->
+    <div class="lp-header">
+      <div>
+        <p class="lp-eyebrow">COLOR GUARD STUDIO</p>
+        <h1 class="lp-title">フラッグ・カーブ</h1>
+      </div>
+      <span class="live-badge" id="tracking-status">待機中</span>
+    </div>
+
+    <!-- カメラ起動 -->
+    <button id="start-camera" onclick="startPoseTracking()">📷 カメラを起動</button>
+
+    <!-- ヒント -->
+    <div class="hint-box">
+      <p class="hint-title">📏 カメラの距離</p>
+      <p class="hint-text">腰から頭まで映る距離（約1.5〜2m）が最適です。</p>
+    </div>
+  </div>
+
+  <!-- スクリプト -->
+  <script src="js/scene.js?v=world5"></script>
+  <script src="js/flag.js?v=world5"></script>
+  <script src="js/motion.js?v=world5"></script>
+  <script src="js/tracker2.js?v=world5"></script>
+  <script src="js/app.js?v=world5"></script>
+</body>
+</html>

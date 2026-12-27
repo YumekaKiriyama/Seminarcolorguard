@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
+  <defs>
+    <!-- 漆黒の背景 -->
+    <linearGradient id="ex-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#0a0a0a"/>
+      <stop offset="100%" stop-color="#1a1008"/>
+    </linearGradient>
+    <!-- ゴールドグラデーション -->
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#ffe566"/>
+      <stop offset="30%"  stop-color="#ffd700"/>
+      <stop offset="60%"  stop-color="#c8900a"/>
+      <stop offset="100%" stop-color="#8b6000"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#fff0a0"/>
+      <stop offset="50%"  stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#b8860b"/>
+    </linearGradient>
+    <!-- 炎グラデーション -->
+    <linearGradient id="fire" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%"   stop-color="#ff4500"/>
+      <stop offset="50%"  stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#ffff00" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow-e" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-e2" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="400" height="280" fill="url(#ex-bg)"/>
+
+  <!-- 斜め金のライン群 -->
+  <g opacity="0.6">
+    <polygon points="0,0 25,0 400,280 375,280" fill="url(#gold)" opacity="0.15"/>
+    <polygon points="50,0 70,0 400,245 380,245" fill="url(#gold)" opacity="0.1"/>
+  </g>
+
+  <!-- 炎シルエット（左） -->
+  <g transform="translate(55,280)" opacity="0.75">
+    <path d="M0,0 C-8,-30 -15,-50 -5,-75 C0,-90 10,-95 5,-115
+             C18,-95 22,-75 15,-55 C25,-70 28,-90 20,-110
+             C35,-85 32,-60 25,-38 C32,-55 38,-70 35,-88
+             C48,-60 42,-35 32,-10 C38,-25 45,-38 42,-55
+             C55,-30 48,-5 40,0 Z"
+          fill="url(#fire)"/>
+  </g>
+  <!-- 炎シルエット（右） -->
+  <g transform="translate(345,280)" opacity="0.75">
+    <path d="M0,0 C8,-30 15,-50 5,-75 C0,-90 -10,-95 -5,-115
+             C-18,-95 -22,-75 -15,-55 C-25,-70 -28,-90 -20,-110
+             C-35,-85 -32,-60 -25,-38 C-32,-55 -38,-70 -35,-88
+             C-48,-60 -42,-35 -32,-10 C-38,-25 -45,-38 -42,-55
+             C-55,-30 -48,-5 -40,0 Z"
+          fill="url(#fire)"/>
+  </g>
+
+  <!-- 太い斜めゴールドライン（シグネチャー） -->
+  <polygon points="0,120 8,120 400,170 392,170" fill="url(#gold2)" opacity="0.9" filter="url(#glow-e2)"/>
+  <polygon points="0,128 3,128 400,176 397,176" fill="#ffffff" opacity="0.08"/>
+
+  <!-- EXILE ロゴ風 -->
+  <!-- 大きなアウトライン文字（影） -->
+  <text x="200" y="160" text-anchor="middle" font-size="82" font-weight="900"
+        font-family="'Arial Black','Impact','Haettenschweiler',sans-serif"
+        fill="none" stroke="#ffd700" stroke-width="1.5"
+        opacity="0.15" letter-spacing="-2">EXILE</text>
+
+  <!-- メイン文字 -->
+  <text x="200" y="160" text-anchor="middle" font-size="82" font-weight="900"
+        font-family="'Arial Black','Impact','Haettenschweiler',sans-serif"
+        fill="url(#gold)" filter="url(#glow-e)" letter-spacing="-2">EXILE</text>
+
+  <!-- サブテキスト -->
+  <text x="200" y="188" text-anchor="middle" font-size="10" font-weight="700"
+        font-family="sans-serif" fill="#ffd700" opacity="0.65" letter-spacing="12">EXILE</text>
+
+  <!-- 金の装飾ライン（上下） -->
+  <line x1="30"  y1="88"  x2="370" y2="88"  stroke="url(#gold2)" stroke-width="1" opacity="0.4"/>
+  <line x1="30"  y1="200" x2="370" y2="200" stroke="url(#gold2)" stroke-width="1" opacity="0.4"/>
+
+  <!-- 四隅の金の装飾 -->
+  <g stroke="url(#gold)" stroke-width="1.5" fill="none" opacity="0.5">
+    <path d="M15,15 L15,35 M15,15 L35,15"/>
+    <path d="M385,15 L385,35 M385,15 L365,15"/>
+    <path d="M15,265 L15,245 M15,265 L35,265"/>
+    <path d="M385,265 L385,245 M385,265 L365,265"/>
+  </g>
+
+  <!-- キラキラ（金） -->
+  <g fill="#ffd700" filter="url(#glow-e)" opacity="0.8">
+    <!-- 十字スター -->
+    <g transform="translate(55,42)">
+      <polygon points="0,-7 1.5,-1.5 7,0 1.5,1.5 0,7 -1.5,1.5 -7,0 -1.5,-1.5"/>
+    </g>
+    <g transform="translate(345,42)">
+      <polygon points="0,-7 1.5,-1.5 7,0 1.5,1.5 0,7 -1.5,1.5 -7,0 -1.5,-1.5"/>
+    </g>
+    <g transform="translate(55,238)">
+      <polygon points="0,-5 1,-1 5,0 1,1 0,5 -1,1 -5,0 -1,-1"/>
+    </g>
+    <g transform="translate(345,238)">
+      <polygon points="0,-5 1,-1 5,0 1,1 0,5 -1,1 -5,0 -1,-1"/>
+    </g>
+  </g>
+</svg>

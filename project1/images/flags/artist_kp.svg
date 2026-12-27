@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
+  <defs>
+    <!-- ロイヤルネイビー -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#030820"/>
+      <stop offset="50%"  stop-color="#060e30"/>
+      <stop offset="100%" stop-color="#020618"/>
+    </linearGradient>
+    <!-- ゴールド（本格的） -->
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#fffbe0"/>
+      <stop offset="20%"  stop-color="#ffd700"/>
+      <stop offset="55%"  stop-color="#d4a000"/>
+      <stop offset="85%"  stop-color="#a07000"/>
+      <stop offset="100%" stop-color="#7a5000"/>
+    </linearGradient>
+    <!-- ゴールドグロー -->
+    <linearGradient id="gold2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#ffe566"/>
+      <stop offset="50%"  stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#c8900a"/>
+    </linearGradient>
+    <!-- ホワイト -->
+    <linearGradient id="white-g" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0e8f0"/>
+    </linearGradient>
+    <!-- テキスト -->
+    <linearGradient id="text-g" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#fffbe0"/>
+      <stop offset="40%"  stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#b08000"/>
+    </linearGradient>
+    <filter id="glow-gold">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow2">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="400" height="280" fill="url(#bg)"/>
+
+  <!-- 装飾的な外枠（王室紋章風） -->
+  <g stroke="#c8900a" stroke-width="1.2" fill="none" opacity="0.7">
+    <!-- 外枠 -->
+    <rect x="12" y="12" width="376" height="256" rx="3"/>
+    <!-- 内枠 -->
+    <rect x="18" y="18" width="364" height="244" rx="2"/>
+    <!-- コーナー装飾 -->
+    <path d="M12,42 L12,12 L42,12"/>
+    <path d="M358,12 L388,12 L388,42"/>
+    <path d="M12,238 L12,268 L42,268"/>
+    <path d="M358,268 L388,268 L388,238"/>
+    <!-- コーナーの花飾り -->
+    <circle cx="12" cy="12"   r="4" fill="#c8900a" stroke="none"/>
+    <circle cx="388" cy="12"  r="4" fill="#c8900a" stroke="none"/>
+    <circle cx="12" cy="268"  r="4" fill="#c8900a" stroke="none"/>
+    <circle cx="388" cy="268" r="4" fill="#c8900a" stroke="none"/>
+  </g>
+
+  <!-- 細い装飾ライン（上下） -->
+  <line x1="30" y1="30"  x2="370" y2="30"  stroke="#6080a0" stroke-width="0.5" opacity="0.4"/>
+  <line x1="30" y1="250" x2="370" y2="250" stroke="#6080a0" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- 王冠（本格的・大） -->
+  <g transform="translate(200,98)" filter="url(#glow-gold)">
+    <!-- 王冠ベース台形 -->
+    <path d="M-65,34 L65,34 L52,-4 L-52,-4 Z" fill="url(#gold)"/>
+    <path d="M-65,34 L65,34 L52,-4 L-52,-4 Z" fill="rgba(255,255,255,0.1)"/>
+
+    <!-- 王冠の先端（3本の突起） -->
+    <!-- 中央（高め） -->
+    <path d="M-10,-4 L-14,-52 L0,-62 L14,-52 L10,-4 Z" fill="url(#gold)"/>
+    <!-- 左 -->
+    <path d="M-52,-4 L-56,-40 L-42,-48 L-30,-38 L-30,-4 Z" fill="url(#gold)"/>
+    <!-- 右 -->
+    <path d="M52,-4 L56,-40 L42,-48 L30,-38 L30,-4 Z" fill="url(#gold)"/>
+
+    <!-- ハイライト -->
+    <path d="M-10,-4 L-14,-52 L-2,-58" fill="none" stroke="#fffbe0" stroke-width="1.2" opacity="0.6"/>
+    <path d="M-52,-4 L-56,-40 L-48,-46" fill="none" stroke="#fffbe0" stroke-width="1" opacity="0.4"/>
+    <path d="M52,-4 L56,-40 L48,-46" fill="none" stroke="#fffbe0" stroke-width="1" opacity="0.4"/>
+
+    <!-- 先端の玉 -->
+    <circle cx="0"   cy="-64" r="7"  fill="url(#gold)"/>
+    <circle cx="-44" cy="-50" r="5.5" fill="url(#gold)"/>
+    <circle cx="44"  cy="-50" r="5.5" fill="url(#gold)"/>
+    <circle cx="0"   cy="-64" r="3.5" fill="#fffbe0"/>
+    <circle cx="-44" cy="-50" r="2.5" fill="#fffbe0"/>
+    <circle cx="44"  cy="-50" r="2.5" fill="#fffbe0"/>
+
+    <!-- 王冠バンド -->
+    <rect x="-65" y="22" width="130" height="14" rx="4" fill="url(#gold)"/>
+    <rect x="-65" y="22" width="130" height="5"  rx="2" fill="#fffbe0" opacity="0.35"/>
+
+    <!-- 宝石（中央：ルビー風） -->
+    <ellipse cx="0" cy="10" rx="10" ry="8" fill="#c0392b"/>
+    <ellipse cx="0" cy="10" rx="5"  ry="4" fill="#ff6060" opacity="0.6"/>
+    <circle cx="-3" cy="8" r="2" fill="#ffffff" opacity="0.4"/>
+
+    <!-- 宝石（左右：サファイア風） -->
+    <ellipse cx="-38" cy="10" rx="7" ry="6" fill="#1a5276"/>
+    <ellipse cx="-38" cy="10" rx="3.5" ry="3" fill="#5dade2" opacity="0.5"/>
+    <ellipse cx="38"  cy="10" rx="7" ry="6" fill="#1a5276"/>
+    <ellipse cx="38"  cy="10" rx="3.5" ry="3" fill="#5dade2" opacity="0.5"/>
+  </g>
+
+  <!-- 六芒星（左右対称） -->
+  <g filter="url(#glow-gold)" opacity="0.85">
+    <!-- 左の星 -->
+    <g transform="translate(68,98)">
+      <polygon points="0,-14 3,−5 12,-5 5,1 8,10 0,5 -8,10 -5,1 -12,-5 -3,-5"
+               fill="url(#gold2)"/>
+    </g>
+    <!-- 右の星 -->
+    <g transform="translate(332,98)">
+      <polygon points="0,-14 3,-5 12,-5 5,1 8,10 0,5 -8,10 -5,1 -12,-5 -3,-5"
+               fill="url(#gold2)"/>
+    </g>
+    <!-- 小さな星（上部） -->
+    <g transform="translate(200,36)">
+      <polygon points="0,-10 2,-3 9,-3 4,1 6,8 0,4 -6,8 -4,1 -9,-3 -2,-3"
+               fill="url(#gold2)"/>
+    </g>
+    <!-- 小星（下部左右） -->
+    <g transform="translate(100,220)">
+      <polygon points="0,-7 1.5,-2 6,-2 2.5,1 4,6 0,3 -4,6 -2.5,1 -6,-2 -1.5,-2"
+               fill="url(#gold2)" opacity="0.7"/>
+    </g>
+    <g transform="translate(300,220)">
+      <polygon points="0,-7 1.5,-2 6,-2 2.5,1 4,6 0,3 -4,6 -2.5,1 -6,-2 -1.5,-2"
+               fill="url(#gold2)" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- King & Prince テキスト -->
+  <text x="200" y="208" text-anchor="middle" font-size="26" font-weight="900"
+        font-family="'Trajan Pro','Times New Roman','Hiragino Mincho ProN',serif"
+        fill="url(#text-g)" filter="url(#glow2)" letter-spacing="2">King &amp; Prince</text>
+  <!-- 細い区切り線 -->
+  <line x1="80"  y1="216" x2="155" y2="216" stroke="#c8900a" stroke-width="0.8" opacity="0.6"/>
+  <line x1="245" y1="216" x2="320" y2="216" stroke="#c8900a" stroke-width="0.8" opacity="0.6"/>
+  <text x="200" y="236" text-anchor="middle" font-size="9" font-weight="600"
+        font-family="sans-serif" fill="#c8900a" opacity="0.75" letter-spacing="8">K I N G  &amp;  P R I N C E</text>
+</svg>

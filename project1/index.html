@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>回転予測版 | Color Guard 3D Simulation</title>
+  <link rel="stylesheet" href="css/style.css?v=abd88c66d6">
+  <link rel="stylesheet" href="css/flagSelector.css?v=6617690786">
+  <link rel="stylesheet" href="css/evaluator.css?v=57c702aafa">
+  <link rel="stylesheet" href="css/feedbackPanel.css?v=bf83d862b3">
+
+  <!-- Three.js & MediaPipe Pose (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <style>#tracking-hint:empty { display: none; }</style>
+</head>
+<body>
+  <!-- 全画面カメラ映像（鏡像表示） -->
+  <video id="webcam" autoplay playsinline muted></video>
+
+  <!-- 全身ポーズのランドマーク表示 -->
+  <canvas id="pose-overlay" aria-hidden="true"></canvas>
+
+  <!-- カメラ映像に重ねる透過3Dキャンバス -->
+  <div id="canvas-container"></div>
+
+  <!-- 実際の手を旗より手前に見せて、掴んでいる位置を分かりやすくする -->
+  <canvas id="hand-overlay" aria-hidden="true"></canvas>
+
+  <!-- コンパクトな操作・状態パネル -->
+  <div id="ui-panel">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">COLOR GUARD STUDIO</p>
+        <h1>フラッグモーション</h1>
+      </div>
+      <span class="live-indicator" id="tracking-status">待機中</span>
+    </div>
+    <p class="subheading">GRIPで追従 · OPENで停止 · 手首スピン</p>
+    <button id="start-camera" type="button" onclick="startPoseTracking()">カメラを起動</button>
+    
+    <!-- カテゴリ切り替えタブ -->
+    <div class="section-label">練習カテゴリ</div>
+    <div class="category-tabs" id="category-tabs">
+      <button class="category-tab active" data-category="basics">
+        <span class="cat-icon">📐</span>
+        <span>基礎編</span>
+      </button>
+      <button class="category-tab" data-category="spins">
+        <span class="cat-icon">🔄</span>
+        <span>スピン編</span>
+      </button>
+      <button class="category-tab" data-category="toss">
+        <span class="cat-icon">🚩</span>
+        <span>トス</span>
+      </button>
+    </div>
+
+    <!-- タブの選択を既存の練習処理に渡す -->
+    <select hidden id="practice-mode" aria-label="練習モード">
+      <optgroup label="基礎編" id="basics-group">
+        <option value="angle-exercise">45度アングル練習</option>
+      </optgroup>
+      <optgroup label="スピン編" id="spins-group">
+        <option value="thumb-grip">片手サムグリップ</option>
+        <option value="single-spin">両手スピン</option>
+      </optgroup>
+      <optgroup label="トス" id="toss-group">
+        <option value="single-toss">シングルトス</option>
+      </optgroup>
+    </select>
+
+    <!-- 練習開始/停止ボタン -->
+    <button id="practice-toggle" class="practice-start-btn" type="button">
+      練習スタート
+    </button>
+
+    <p class="hint" id="tracking-hint">指を握ったまま、肘を中心に手首で円を描くと旗が回ります。手を開くと回転を止め、握り直すと続けられます。</p>
+    
+    <!-- 距離の目安ガイド -->
+    <div class="distance-guide" id="distance-guide">
+      <p class="distance-title">📏 カメラからの距離目安</p>
+      <p class="distance-text">上半身（胸から上）が映る距離で、両腕を広げた時に手が画面内に収まるように立ってください。目安は<strong>1.5〜2m</strong>です。</p>
+    </div>
+  </div>
+
+  <!-- フィードバック履歴ボタン（練習後に表示） -->
+  <button id="fp-history-btn" aria-label="練習結果を見る">
+    <span class="fp-hist-icon" aria-hidden="true">📊</span>
+    練習結果を見る
+  </button>
+
+  <!-- スクリプト読み込み（依存順） -->
+  <script src="js/scene.js?v=9d42db4abb"></script>
+  <script src="js/flag.js?v=6f782de8b3"></script>
+  <script src="js/motion.js?v=64982c1307"></script>
+  <script src="js/toss.js?v=c238c12a83"></script>
+  <script src="js/tracker.js?v=26e656ae23"></script>
+  <script src="js/evaluator.js?v=7525b1bce9"></script>
+  <script src="js/flagSelector.js?v=328a758bac"></script>
+  <script src="js/recorder.js?v=9e6990c75f"></script>
+  <script src="js/feedbackPanel.js?v=f54fbd8b9b"></script>
+  <script src="js/app.js?v=c0eea036bd"></script>
+</body>
+</html>

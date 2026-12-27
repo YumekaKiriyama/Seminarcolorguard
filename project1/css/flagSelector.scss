@@ -1,0 +1,669 @@
+/**
+ * Flag Selector Component Styles
+ * モダンでインタラクティブな旗選択UIのSCSSスタイル
+ */
+
+// カラーパレット
+$colors: (
+  primary: #6366f1,
+  primary-light: #818cf8,
+  primary-dark: #4f46e5,
+  secondary: #ec4899,
+  accent: #14b8a6,
+  
+  bg-dark: rgba(15, 23, 42, 0.95),
+  bg-card: rgba(30, 41, 59, 0.85),
+  bg-hover: rgba(51, 65, 85, 0.9),
+  
+  text-primary: #f8fafc,
+  text-secondary: #94a3b8,
+  text-muted: #64748b,
+  
+  border: rgba(148, 163, 184, 0.2),
+  border-active: rgba(99, 102, 241, 0.6),
+  
+  success: #22c55e,
+  warning: #f59e0b,
+  new-badge: #f43f5e
+);
+
+// アニメーション設定
+$transition-fast: 0.15s ease;
+$transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+$transition-bounce: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+// シャドウ
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+$shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+
+// ミックスイン
+@mixin glass-effect {
+  background: map-get($colors, bg-card);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin scrollbar-custom {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: map-get($colors, text-muted);
+    border-radius: 3px;
+    
+    &:hover {
+      background: map-get($colors, text-secondary);
+    }
+  }
+}
+
+// メインコンテナ
+#flag-selector {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 100;
+  width: min(420px, calc(100vw - 48px));
+  max-height: 70vh;
+  border-radius: 20px;
+  border: 1px solid map-get($colors, border);
+  overflow: hidden;
+  @include glass-effect;
+  box-shadow: $shadow-lg, inset 0 1px rgba(255, 255, 255, 0.06);
+  transition: transform $transition-normal, opacity $transition-normal;
+  
+  &.is-minimized {
+    transform: translateY(calc(100% - 56px));
+    
+    .flag-selector__body {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+  
+  &.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+  }
+}
+
+// ヘッダー部分
+.flag-selector__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid map-get($colors, border);
+  cursor: pointer;
+  transition: background $transition-fast;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+  
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .header-icon {
+    @include flex-center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, map-get($colors, primary), map-get($colors, secondary));
+    font-size: 18px;
+  }
+  
+  .header-text {
+    h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: map-get($colors, text-primary);
+      letter-spacing: 0.02em;
+    }
+    
+    p {
+      font-size: 11px;
+      color: map-get($colors, text-secondary);
+      margin-top: 2px;
+    }
+  }
+  
+  .header-toggle {
+    @include flex-center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    color: map-get($colors, text-secondary);
+    transition: transform $transition-normal, background $transition-fast;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    svg {
+      width: 16px;
+      height: 16px;
+      transition: transform $transition-normal;
+    }
+  }
+  
+  &.is-expanded .header-toggle svg {
+    transform: rotate(180deg);
+  }
+}
+
+// 本体部分
+.flag-selector__body {
+  transition: opacity $transition-normal;
+}
+
+// カテゴリータブ
+.flag-selector__categories {
+  display: flex;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid map-get($colors, border);
+  overflow-x: auto;
+  @include scrollbar-custom;
+  
+  .category-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    color: map-get($colors, text-secondary);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all $transition-fast;
+    
+    .category-icon {
+      font-size: 12px;
+    }
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: map-get($colors, text-primary);
+    }
+    
+    &.is-active {
+      background: map-get($colors, primary);
+      color: white;
+      box-shadow: $shadow-glow;
+    }
+  }
+}
+
+// グリッド表示
+.flag-selector__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 12px;
+  padding: 16px;
+  max-height: 320px;
+  overflow-y: auto;
+  @include scrollbar-custom;
+}
+
+// 旗カード
+.flag-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all $transition-normal;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 50%);
+    z-index: 1;
+    opacity: 0;
+    transition: opacity $transition-fast;
+  }
+  
+  &:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: $shadow-lg;
+    
+    &::before {
+      opacity: 1;
+    }
+    
+    .flag-card__info {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .flag-card__preview {
+      opacity: 1;
+    }
+  }
+  
+  &.is-selected {
+    border-color: map-get($colors, primary);
+    box-shadow: $shadow-glow;
+    
+    .flag-card__check {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  // サムネイル画像
+  &__thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-normal;
+  }
+  
+  &:hover &__thumbnail {
+    transform: scale(1.08);
+  }
+  
+  // プレースホルダー（画像がない場合）
+  &__placeholder {
+    @include flex-center;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-1, #6366f1), var(--color-2, #ec4899));
+    
+    span {
+      font-size: 24px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+  }
+  
+  // 情報表示
+  &__info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 8px 10px;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: all $transition-fast;
+    
+    .flag-name {
+      font-size: 10px;
+      font-weight: 600;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .flag-id {
+      font-size: 8px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 2px;
+    }
+  }
+  
+  // 選択チェックマーク
+  &__check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    @include flex-center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: map-get($colors, primary);
+    color: white;
+    z-index: 3;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all $transition-bounce;
+    
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+  
+  // プレビューボタン
+  &__preview {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    @include flex-center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    z-index: 3;
+    opacity: 0;
+    transition: all $transition-fast;
+    border: none;
+    cursor: pointer;
+    
+    &:hover {
+      background: map-get($colors, primary);
+    }
+    
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+  
+  // バッジ
+  &__badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    z-index: 3;
+    
+    &.new {
+      background: map-get($colors, new-badge);
+      color: white;
+    }
+    
+    &.featured {
+      background: map-get($colors, warning);
+      color: #1e293b;
+    }
+  }
+}
+
+// カラーパレット表示
+.flag-card__colors {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: flex;
+  gap: 2px;
+  z-index: 2;
+  
+  .color-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+}
+
+// 選択中の旗プレビュー
+.flag-selector__preview {
+  padding: 16px;
+  border-top: 1px solid map-get($colors, border);
+  background: rgba(0, 0, 0, 0.2);
+  
+  .preview-content {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  
+  .preview-thumbnail {
+    width: 80px;
+    height: 60px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  
+  .preview-info {
+    flex: 1;
+    min-width: 0;
+    
+    h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: map-get($colors, text-primary);
+      margin-bottom: 4px;
+    }
+    
+    p {
+      font-size: 10px;
+      color: map-get($colors, text-secondary);
+      margin-bottom: 8px;
+    }
+    
+    .preview-colors {
+      display: flex;
+      gap: 4px;
+      
+      .color-swatch {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+    }
+  }
+  
+  .preview-apply {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, map-get($colors, primary), map-get($colors, primary-dark));
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all $transition-fast;
+    
+    &:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+// 検索バー
+.flag-selector__search {
+  padding: 12px 16px;
+  
+  .search-input-wrapper {
+    position: relative;
+    
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: map-get($colors, text-muted);
+      pointer-events: none;
+      
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+    
+    input {
+      width: 100%;
+      padding: 10px 12px 10px 40px;
+      border: 1px solid map-get($colors, border);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      color: map-get($colors, text-primary);
+      font-size: 12px;
+      outline: none;
+      transition: border-color $transition-fast, background $transition-fast;
+      
+      &::placeholder {
+        color: map-get($colors, text-muted);
+      }
+      
+      &:focus {
+        border-color: map-get($colors, primary);
+        background: rgba(255, 255, 255, 0.08);
+      }
+    }
+  }
+}
+
+// ローディング状態
+.flag-selector__loading {
+  @include flex-center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 40px 20px;
+  
+  .spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid map-get($colors, border);
+    border-top-color: map-get($colors, primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  
+  p {
+    font-size: 12px;
+    color: map-get($colors, text-secondary);
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// エラー状態
+.flag-selector__error {
+  @include flex-center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 30px 20px;
+  text-align: center;
+  
+  .error-icon {
+    font-size: 32px;
+  }
+  
+  p {
+    font-size: 12px;
+    color: map-get($colors, text-secondary);
+  }
+  
+  button {
+    padding: 8px 16px;
+    border: 1px solid map-get($colors, border);
+    border-radius: 8px;
+    background: transparent;
+    color: map-get($colors, text-primary);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all $transition-fast;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+}
+
+// レスポンシブ対応
+@media (max-width: 600px) {
+  #flag-selector {
+    bottom: 12px;
+    left: 12px;
+    width: calc(100vw - 24px);
+    max-height: 60vh;
+  }
+  
+  .flag-selector__grid {
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 10px;
+    padding: 12px;
+  }
+  
+  .flag-selector__header {
+    padding: 14px 16px;
+    
+    .header-icon {
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+    }
+    
+    .header-text h3 {
+      font-size: 13px;
+    }
+  }
+  
+  .flag-selector__preview {
+    padding: 12px;
+    
+    .preview-thumbnail {
+      width: 60px;
+      height: 45px;
+    }
+  }
+}
+
+// ダークモード強化
+@media (prefers-color-scheme: dark) {
+  #flag-selector {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+// アニメーション
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flag-card {
+  animation: fadeInUp 0.3s ease backwards;
+  
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.05}s;
+    }
+  }
+}
