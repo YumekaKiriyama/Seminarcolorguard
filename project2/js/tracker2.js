@@ -3,10 +3,10 @@ const DEBUG_WINDOW_MS=1000;
 const DEBUG_MIN_SPAN_MS=900;
 const DEBUG_STILL_SPEED=.08; // 画面高/秒
 const DEBUG_MEDIA_TOLERANCE_S=.002;
-const OEF_MIN_CUTOFF=.25, OEF_BETA=14, OEF_D_CUTOFF=.8;
+const OEF_MIN_CUTOFF=1.2, OEF_BETA=20.0, OEF_D_CUTOFF=.8;
 const GRIP_RESTART_MS=300, MIN_SAMPLE_DT=.004;
 // 実測のフレーム年齢に、直近描画の所要時間を加える。距離は画面高単位。
-const LEAD={minMs:2,maxMs:60,maxRenderMs:16,maxDistance:.045,pastSample:.002};
+const LEAD={minMs:2,maxMs:60,maxRenderMs:16,maxDistance:.09,pastSample:.002};
 
 const INPUT_MODES={
   1:{width:640,height:480,complexity:0,stride:2},
@@ -201,11 +201,12 @@ function startPoseTracking() {
         isPoseProcessing = true;
         const image=inferenceImage(videoEl,'Pose');
         markSend(metrics.Pose,videoEl);
+        window.perfStats?.poseSent();
         _pose.send({image})
           .catch((err) => console.warn('Pose tracking frame failed:', err))
           .finally(() => { isPoseProcessing = false; });
       }
-      if (_hands && frameIndex % INPUT_MODES[inputMode].stride === 0 && !isHandsProcessing) {
+      if (_hands && !isHandsProcessing) {
         isHandsProcessing = true;
         const image=inferenceImage(videoEl,'Hands');
         if (gripDebug) markSend(metrics.Hands,videoEl);
@@ -388,10 +389,12 @@ function filterGrip(o,i,now) {
   // 握りの基準は最新のPose手首。隔フレームのHandsは相対位置だけに使用。
   const sample=metrics.Pose.latest;
   const age=sample?.capture ?? sample?.inference ?? 0;
+  window.perfStats?.grip(i, point, now);
   return {...o,raw,point,speed,vx,vy,time:now,age};
 }
 
 function _onPoseResults(results) {
+  window.perfStats?.poseDone();
   const now=performance.now();
   markResult(metrics.Pose,now);
   // 腰の中心を原点とするメートル座標。検出なしの場合は古い座標を使わない。
