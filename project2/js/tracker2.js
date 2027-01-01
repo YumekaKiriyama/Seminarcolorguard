@@ -3,7 +3,7 @@ const DEBUG_WINDOW_MS=1000;
 const DEBUG_MIN_SPAN_MS=900;
 const DEBUG_STILL_SPEED=.08; // 画面高/秒
 const DEBUG_MEDIA_TOLERANCE_S=.002;
-const OEF_MIN_CUTOFF=.25, OEF_BETA=14, OEF_D_CUTOFF=.8;
+const OEF_MIN_CUTOFF=1.2, OEF_BETA=20.0, OEF_D_CUTOFF=.8;
 const GRIP_RESTART_MS=300, MIN_SAMPLE_DT=.004;
 // 実測のフレーム年齢に、直近描画の所要時間を加える。距離は画面高単位。
 const LEAD={minMs:2,maxMs:60,maxRenderMs:16,maxDistance:.045,pastSample:.002};
