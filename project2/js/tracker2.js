@@ -6,7 +6,7 @@ const DEBUG_MEDIA_TOLERANCE_S=.002;
 const OEF_MIN_CUTOFF=1.2, OEF_BETA=20.0, OEF_D_CUTOFF=.8;
 const GRIP_RESTART_MS=300, MIN_SAMPLE_DT=.004;
 // 実測のフレーム年齢に、直近描画の所要時間を加える。距離は画面高単位。
-const LEAD={minMs:2,maxMs:60,maxRenderMs:16,maxDistance:.045,pastSample:.002};
+const LEAD={minMs:2,maxMs:60,maxRenderMs:16,maxDistance:.09,pastSample:.002};
 
 const INPUT_MODES={
   1:{width:640,height:480,complexity:0,stride:2},
