@@ -201,6 +201,7 @@ function startPoseTracking() {
         isPoseProcessing = true;
         const image=inferenceImage(videoEl,'Pose');
         markSend(metrics.Pose,videoEl);
+        window.perfStats?.poseSent();
         _pose.send({image})
           .catch((err) => console.warn('Pose tracking frame failed:', err))
           .finally(() => { isPoseProcessing = false; });
@@ -388,10 +389,12 @@ function filterGrip(o,i,now) {
   // 握りの基準は最新のPose手首。隔フレームのHandsは相対位置だけに使用。
   const sample=metrics.Pose.latest;
   const age=sample?.capture ?? sample?.inference ?? 0;
+  window.perfStats?.grip(i, point, now);
   return {...o,raw,point,speed,vx,vy,time:now,age};
 }
 
 function _onPoseResults(results) {
+  window.perfStats?.poseDone();
   const now=performance.now();
   markResult(metrics.Pose,now);
   // 腰の中心を原点とするメートル座標。検出なしの場合は古い座標を使わない。
