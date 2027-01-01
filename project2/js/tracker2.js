@@ -206,7 +206,7 @@ function startPoseTracking() {
           .catch((err) => console.warn('Pose tracking frame failed:', err))
           .finally(() => { isPoseProcessing = false; });
       }
-      if (_hands && frameIndex % INPUT_MODES[inputMode].stride === 0 && !isHandsProcessing) {
+      if (_hands && !isHandsProcessing) {
         isHandsProcessing = true;
         const image=inferenceImage(videoEl,'Hands');
         if (gripDebug) markSend(metrics.Hands,videoEl);
