@@ -50,8 +50,30 @@ const pole={position:new THREE.Vector3(),q:new THREE.Quaternion(),scale:FLAG_SCA
 const turnDebug={previous:null,max:0};
 let mode='home', recovery=null;
 
-function fitPole(points,indices,q,scale) {
+function fitPole(points,indices,q,scale,fitPair) {
   const axis=poleDirection(q);
+  if (fitPair) {
+    const [left,right]=points;
+    const gripSpan=RIGHT_GRIP_Y-LEFT_GRIP_Y;
+    const bodySpan=scale*gripSpan;
+    // 両拳の奥行き差は既存の3D推定を使い、左右の投影をそれぞれ逆算する。
+    const dz=axis.z*bodySpan;
+    const k=dz/(2*CAMERA_DISTANCE);
+    const delta=new THREE.Vector3(
+      right.x*(1-k)-left.x*(1+k),
+      right.y*(1-k)-left.y*(1+k),
+      dz
+    );
+    const span=delta.length();
+    // 奥行きも含めて握り幅を復元できない場合は、従来の向きと体格基準の長さを保つ。
+    if (span>=bodySpan*BODY.minSpanRatio) {
+      scale=THREE.MathUtils.clamp(span/gripSpan,ORIENT.minScale,ORIENT.maxScale);
+      const direction=delta.normalize();
+      const correction=new THREE.Quaternion().setFromUnitVectors(axis,direction);
+      q=correction.multiply(q).normalize();
+      axis.copy(direction);
+    }
+  }
   const mid=(LEFT_GRIP_Y+RIGHT_GRIP_Y)*scale/2;
   const position=new THREE.Vector3();
   for (const i of indices) {
@@ -115,7 +137,7 @@ function renderGripPose(now,dt) {
     mode=pair?'pair':single&&!gripMotion.axis?sides[indices[0]]:'predict';
     const scale=gripMotion.span ? THREE.MathUtils.clamp(
       gripMotion.span/(RIGHT_GRIP_Y-LEFT_GRIP_Y),ORIENT.minScale,ORIENT.maxScale) : pole.scale;
-    followPole(fitPole(points,indices,poleOrientation.q,scale),now);
+    followPole(fitPole(points,indices,poleOrientation.q,scale,pair && !bodyView),now);
   } else mode=estimates.some(Boolean)?'hold':'home';
   placePole(pole,now);
   if (gripDebug) recordTurn();
